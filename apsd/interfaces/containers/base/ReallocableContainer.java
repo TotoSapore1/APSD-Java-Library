@@ -24,7 +24,7 @@ public interface ReallocableContainer<T extends ReallocableContainer<T>> extends
 
   // Grow
   default void Grow(){
-    this.Realloc(Natural.Of((long) (Natural.ONE.ToLong() + (GROW_FACTOR * Capacity().ToLong()))));
+    Grow(Natural.ONE);
   }
 
   // Shrink
@@ -40,7 +40,7 @@ public interface ReallocableContainer<T extends ReallocableContainer<T>> extends
   // Size
 
   @Override
-  default Natural Size(){
+  default Natural Size(){ //TODO
     if (Capacity().IsZero()){
       return Natural.ZERO;
     }
