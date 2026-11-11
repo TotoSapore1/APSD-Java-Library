@@ -42,18 +42,54 @@ public interface TraversableContainer<T extends TraversableContainer<T, Data>, D
   }
 
   // Multiplicity
+    default Natural Multiplicity (Data dat){
+        return FoldForward((curr,cnt) -> {
+            if ( (curr == null && dat == null) || (curr != null && curr.equals(dat) )){
+                cnt.Increment();
+            }
+            return cnt;
+        }, Natural.ZERO);
+    }
+
   // IsEqual
+    default boolean IsEqual(TraversableContainer<?, Data> con){
+        if ((con == null) || (!this.Size().equals(con.Size()))){
+            return false;
+        }
+
+        else return !TraverseForward(dat -> {
+            return (Multiplicity(dat).compareTo(con.Multiplicity(dat)) != 0);
+        });
+    }
+
 
   /* ************************************************************************ */
   /* Override specific member functions from Container                        */
   /* ************************************************************************ */
 
   // Size
+    @Override
+    default Natural Size(){
+        final MutableNatural size = MutableNatural.Of(0);
+        TraverseForward(dat -> {
+            size.Increment();
+            return false;
+        });
+        return Natural.Of(size);
+    }
 
   /* ************************************************************************ */
   /* Override specific member functions from MembershipContainer              */
   /* ************************************************************************ */
 
   // Exists
+    default boolean Exists(Data dat){
+        return TraverseForward(num -> {
+            if ((dat == null && num == null) || (num != null && num.equals(dat))){
+                return true;
+            }
+            else return false;
+        });
+    }
 
 }

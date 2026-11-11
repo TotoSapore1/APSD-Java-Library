@@ -19,7 +19,8 @@ public interface ReallocableContainer<T extends ReallocableContainer<T>> extends
 
   // Grow
   default void Grow(Natural dim){
-    this.Realloc(Natural.Of((long) (dim.ToLong() + (GROW_FACTOR * Capacity().ToLong()))));
+    if (dim == null) {throw new NullPointerException("Il Natural non puó essere Null");}
+    else this.Realloc(Natural.Of((long) (dim.ToLong() + (GROW_FACTOR * this.Capacity().ToLong()))));
   }
 
   // Grow
@@ -29,7 +30,7 @@ public interface ReallocableContainer<T extends ReallocableContainer<T>> extends
 
   // Shrink
   default void Shrink(){
-    this.Realloc(Natural.Of((long) (Capacity().ToLong() / SHRINK_FACTOR)));
+    this.Realloc(Natural.Of((long) (this.Capacity().ToLong() / SHRINK_FACTOR)));
   }
 
 
@@ -40,11 +41,8 @@ public interface ReallocableContainer<T extends ReallocableContainer<T>> extends
   // Size
 
   @Override
-  default Natural Size(){ //TODO
-    if (Capacity().IsZero()){
-      return Natural.ZERO;
-    }
-    else return Size();
+  default Natural Size(){
+    return this.Capacity();
   }
 
   /* ************************************************************************ */
@@ -54,7 +52,7 @@ public interface ReallocableContainer<T extends ReallocableContainer<T>> extends
   // Clear
   @Override
   default void Clear(){
-    // Clear(); TODO
+    this.Realloc(Natural.ZERO);
   }
 
 }
