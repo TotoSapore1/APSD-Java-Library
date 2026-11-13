@@ -42,7 +42,7 @@ public interface ResizableContainer<T extends ResizableContainer<T>> extends Rea
   @Override
   default void Grow(Natural dim){
     if (dim == null) {throw new NullPointerException("Il Natural non puó essere Null");}
-    if (this.Size().ToLong() + dim.ToLong() >= this.Capacity().ToLong()){
+    if (this.Size().ToLong() + dim.ToLong() > this.Capacity().ToLong()){
       ReallocableContainer.super.Grow(dim);
     }
   }

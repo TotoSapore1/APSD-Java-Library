@@ -1,13 +1,16 @@
 package apsd.interfaces.containers.iterators;
 
-/** Interface: Iteratore mutabile. */
-public interface MutableIterator<Data> {
-  // Must extend Iterator.
+/**
+ * Interface: Iteratore mutabile.
+ */
+public interface MutableIterator<Data> extends Iterator<Data> {
+    // Must extend Iterator.
 
-  /* ************************************************************************ */
-  /* Specific member functions of MutableIterator                             */
-  /* ************************************************************************ */
+    /* ************************************************************************ */
+    /* Specific member functions of MutableIterator                             */
+    /* ************************************************************************ */
 
-  // SetCurrent
+    // SetCurrent
+    abstract void SetCurrent(Data dat);
 
 }

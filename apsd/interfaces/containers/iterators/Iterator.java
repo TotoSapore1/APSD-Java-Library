@@ -1,14 +1,20 @@
 package apsd.interfaces.containers.iterators;
 
-/** Interface: Iteratore arbitrario. */
+/**
+ * Interface: Iteratore arbitrario.
+ */
 public interface Iterator<Data> {
 
-  /* ************************************************************************ */
-  /* Specific member functions of Iterator                                    */
-  /* ************************************************************************ */
+    /* ************************************************************************ */
+    /* Specific member functions of Iterator                                    */
+    /* ************************************************************************ */
 
-  // IsValid
-  // Reset
-  // GetCurrent
+    // IsValid
+    abstract boolean IsValid();
 
+    // Reset
+    abstract void Reset();
+
+    // GetCurrent
+    abstract Data GetCurrent();
 }
