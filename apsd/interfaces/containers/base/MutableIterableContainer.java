@@ -15,8 +15,8 @@ public interface MutableIterableContainer<T extends MutableIterableContainer<T, 
     /* ************************************************************************ */
 
     // FIterator
-    abstract MutableForwardIterator<T, Data> FIterator();
+    abstract MutableForwardIterator<Data> FIterator();
 
     // BIterator
-    abstract MutableBackwardIterator<T, Data> BIterator();
+    abstract MutableBackwardIterator<Data> BIterator();
 }

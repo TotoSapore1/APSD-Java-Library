@@ -33,7 +33,7 @@ public interface Sequence<T extends Sequence<T, Data>, Data> extends IterableCon
     // GetLast
     default Data GetLast() {
         if (this.IsEmpty()) {
-            return this.GetAt(Natural.ZERO);
+            return this.GetFirst();
         } else return this.GetAt(this.Size().Decrement());
     }
 
@@ -68,16 +68,16 @@ public interface Sequence<T extends Sequence<T, Data>, Data> extends IterableCon
     }
 
     // IsEqual
-    default boolean IsEqual(Sequence<?, Data> seq) { //TODO
-        if (this == seq){
+    default boolean IsEqual(Sequence<?, Data> seq) {
+        if (this == seq) {
             return true;
         }
 
         ForwardIterator<Data> itr1 = FIterator();
         ForwardIterator<Data> itr2 = seq.FIterator();
 
-        while (itr1.IsValid() && itr2.IsValid()){
-            if (!itr1.DataNNext().equals(itr2.DataNNext())){
+        while (itr1.IsValid() && itr2.IsValid()) {
+            if (!itr1.DataNNext().equals(itr2.DataNNext())) {
                 return false;
             }
         }
