@@ -54,7 +54,7 @@ public interface Sequence<T extends Sequence<T, Data>, Data> extends IterableCon
     default boolean IsInBound(Natural num) {
         if (num == null) {
             return false;
-        } else if (num.compareTo(Size()) <= 0) {
+        } else if (num.compareTo(Size()) < 0) {
             return true;
         }
         return false;

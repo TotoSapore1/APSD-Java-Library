@@ -24,9 +24,7 @@ public interface InsertableAtSequence<T extends InsertableAtSequence<T, Data>, D
 
     // InsertLast
     default void InsertLast(Data dat) {
-        if (!IsEmpty()) {
-            InsertAt(dat, Size().Decrement());
-        } else InsertAt(dat, Natural.ZERO);
+        InsertAt(dat, Size());
     }
 
     /* ************************************************************************ */
