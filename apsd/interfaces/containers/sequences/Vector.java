@@ -119,9 +119,7 @@ public interface Vector<T extends Vector<T, Data>, Data> extends ReallocableCont
     // Size
     @Override
     default Natural Size() {
-        return FoldForward((dat, acc) -> {
-            return acc.Increment();
-        }, Natural.ZERO);
+        return MutableSequence.super.Size();
     }
 
     /* ************************************************************************ */
