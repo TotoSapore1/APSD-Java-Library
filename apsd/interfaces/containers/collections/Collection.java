@@ -17,10 +17,36 @@ public interface Collection<T extends Collection<T, Data>, Data> extends Clearab
     /* ************************************************************************ */
 
     // InsertIfAbsent
+    default boolean InsertIfAbsent(Data dat) {
+        if (dat == null) {
+            return false;
+        }
 
+        if (!Exists(dat)) {
+            return Insert(dat);
+        } else return false;
+    }
 
     // RemoveOccurrences
+
+
     // Filter
+    default boolean Filter(Predicate<Data> fun) {
+        if (fun == null) {
+            return false;
+        }
+
+        boolean flag = false;
+
+        while (TraverseForward(dat -> {
+            if (fun.Apply(dat)) {
+                return false;
+            } else return Remove(dat);
+        })) {
+            flag = true;
+        }
+        return flag;
+    }
     // Union
     // Difference
     // Intersection
