@@ -28,7 +28,13 @@ public interface Collection<T extends Collection<T, Data>, Data> extends Clearab
     }
 
     // RemoveOccurrences
-
+    default void RemoveOccurrences(Data dat) {
+        if (dat != null) {
+            Filter(curr -> {
+                return curr != dat;
+            });
+        }
+    }
 
     // Filter
     default boolean Filter(Predicate<Data> fun) {
@@ -47,14 +53,36 @@ public interface Collection<T extends Collection<T, Data>, Data> extends Clearab
         }
         return flag;
     }
+
     // Union
+    default void Union(Collection<?, Data> col) {
+        if (col != null) {
+            AllInserted(col);
+        }
+    }
+
     // Difference
+    default void Difference(Collection<?, Data> col) {
+        if (col != null) {
+            AllRemoved(col);
+        }
+    }
+
     // Intersection
+    default void Intersection(Collection<?, Data> col) {
+        Filter(dat -> {
+            return Multiplicity(dat).compareTo(col.Multiplicity(dat)) <= 0;
+        });
+    }
 
     /* ************************************************************************ */
     /* Override specific member functions from ClearableContainer               */
     /* ************************************************************************ */
 
     // Clear
+    @Override
+    default void Clear() {
+        Filter(dat -> false);
+    }
 
 }
