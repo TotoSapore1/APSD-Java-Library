@@ -1,63 +1,194 @@
 package apsd.classes.containers.sequences.abstractbases;
 
-// import apsd.classes.utilities.MutableNatural;
-// import apsd.classes.utilities.Natural;
-// import apsd.interfaces.containers.base.TraversableContainer;
-// import apsd.interfaces.containers.iterators.MutableBackwardIterator;
-// import apsd.interfaces.containers.iterators.MutableForwardIterator;
-// import apsd.interfaces.containers.sequences.Vector;
+import apsd.classes.utilities.Natural;
+import apsd.interfaces.containers.base.TraversableContainer;
+import apsd.interfaces.containers.iterators.MutableBackwardIterator;
+import apsd.interfaces.containers.iterators.MutableForwardIterator;
+import apsd.interfaces.containers.sequences.Vector;
 
-/** Object: Abstract vector base implementation. */
-abstract public class VectorBase<T, Data> {
-  // Must implement Vector.
-  // T must have a recursive bound.
+/**
+ * Object: Abstract vector base implementation.
+ */
+abstract public class VectorBase<T extends VectorBase<T, Data>, Data> implements Vector<T, Data> {
+    // Must implement Vector.
+    // T must have a recursive bound.
 
-  /* ************************************************************************ */
-  /* Fields and constructors                                                  */
-  /* ************************************************************************ */
+    /* ************************************************************************ */
+    /* Fields and constructors                                                  */
+    /* ************************************************************************ */
 
-  // protected Data[] arr = null;
-  // VectorBase()
-  // VectorBase(Natural inisize)
-  // VectorBase(TraversableContainer<?, Data> con)
+    // protected Data[] arr = null;
+    protected Data[] arr = null;
 
-  /* ************************************************************************ */
-  /* Specific member functions of VectorBase                                  */
-  /* ************************************************************************ */
+    // VectorBase()
+    protected VectorBase() {
+        ArrayAlloc(Natural.ZERO);
+    }
 
-  // ArrayAlloc
+    // VectorBase(Natural inisize)
+    protected VectorBase(Natural inisize) {
+        ArrayAlloc(inisize);
+    }
 
-  /* ************************************************************************ */
-  /* Override specific member functions from ClearableContainer               */
-  /* ************************************************************************ */
+    // VectorBase(TraversableContainer<?, Data> con)
+    protected VectorBase(TraversableContainer<?, Data> con) {
+        if (con == null) {
+            throw new NullPointerException("Il contenitore é null");
+        }
 
-  // Clear
+        ArrayAlloc(con.Size());
 
-  /* ************************************************************************ */
-  /* Override specific member functions from ResizableContainer               */
-  /* ************************************************************************ */
+        con.FoldForward((dat, acc) -> {
+            arr[acc] = dat;
+            acc++;
+            return acc;
+        }, 0);
+    }
 
-  // Capacity
+    /* ************************************************************************ */
+    /* Specific member functions of VectorBase                                  */
+    /* ************************************************************************ */
 
-  /* ************************************************************************ */
-  /* Override specific member functions from IterableContainer                */
-  /* ************************************************************************ */
+    protected void ArrayAlloc(Natural size) {
+        if (size == null) {
+            throw new NullPointerException("Un natural non puó essere Null");
+        }
+        arr = (Data[]) new Object[(int) size.ToLong()];
+    }
 
-  // VectorFIterator
-  // FIterator
-  // VectorBIterator
-  // BIterator
+    /* ************************************************************************ */
+    /* Override specific member functions from ClearableContainer               */
+    /* ************************************************************************ */
 
-  /* ************************************************************************ */
-  /* Override specific member functions from Sequence                         */
-  /* ************************************************************************ */
+    // Clear
+    @Override
+    public void Clear() {
+        ArrayAlloc(Natural.ZERO);
+    }
 
-  // GetAt
+    /* ************************************************************************ */
+    /* Override specific member functions from ResizableContainer               */
+    /* ************************************************************************ */
 
-  /* ************************************************************************ */
-  /* Override specific member functions from MutableSequence                  */
-  /* ************************************************************************ */
+    // Capacity
+    @Override
+    public Natural Capacity() {
+        return Natural.Of(arr.length);
+    }
 
-  // SetAt
+    /* ************************************************************************ */
+    /* Override specific member functions from IterableContainer                */
+    /* ************************************************************************ */
 
+    // VectorFIterator
+    protected class VectorFIterator implements MutableForwardIterator<Data> {
+
+        protected long curr = 0L;
+
+        @Override
+        public Data DataNNext() {
+            if (!IsValid()) {
+                throw new IllegalStateException("indice non valido");
+            }
+            Data temp = GetCurrent();
+            curr++;
+            return temp;
+        }
+
+        @Override
+        public void SetCurrent(Data dat) {
+            if (!IsValid()) {
+                throw new IllegalStateException("indice non valido");
+            } else SetAt(dat, Natural.Of(curr));
+        }
+
+        @Override
+        public boolean IsValid() {
+            if (curr >= 0 && curr < Size().ToLong()) {
+                return true;
+            } else return false;
+        }
+
+        @Override
+        public void Reset() {
+            curr = 0L;
+        }
+
+        @Override
+        public Data GetCurrent() {
+            if (!IsValid()) {
+                throw new IllegalStateException("indice non valido");
+            } else return GetAt(Natural.Of(curr));
+        }
+    }
+
+    // FIterator
+    @Override
+    public MutableForwardIterator<Data> FIterator() {
+        return new VectorFIterator();
+    }
+
+    // VectorBIterator
+    protected class VectorBIterator implements MutableBackwardIterator<Data> {
+
+        protected long curr = Size().Decrement().ToLong();
+
+        @Override
+        public Data DataNPrev() {
+            if (!IsValid()) {
+                throw new IllegalStateException("indice non valido");
+            }
+            Data temp = GetCurrent();
+            curr--;
+            return temp;
+        }
+
+        @Override
+        public void SetCurrent(Data dat) {
+            if (!IsValid()) {
+                throw new IllegalStateException("indice non valido");
+            } else SetAt(dat, Natural.Of(curr));
+        }
+
+        @Override
+        public boolean IsValid() {
+            if (curr >= 0 && curr < Size().ToLong()) {
+                return true;
+            } else return false;
+        }
+
+        @Override
+        public void Reset() {
+            curr = Size().Decrement().ToLong();
+        }
+
+        @Override
+        public Data GetCurrent() {
+            if (!IsValid()) {
+                throw new IllegalStateException("indice non valido");
+            } else return GetAt(Natural.Of(curr));
+        }
+    }
+
+    // BIterator
+    @Override
+    public MutableBackwardIterator<Data> BIterator() {
+        return new VectorBIterator();
+    }
+
+    /* ************************************************************************ */
+    /* Override specific member functions from Sequence                         */
+    /* ************************************************************************ */
+
+    // GetAt
+    @Override
+    abstract public Data GetAt(Natural pos);
+
+    /* ************************************************************************ */
+    /* Override specific member functions from MutableSequence                  */
+    /* ************************************************************************ */
+
+    // SetAt
+    @Override
+    abstract public void SetAt(Data dat, Natural pos);
 }
