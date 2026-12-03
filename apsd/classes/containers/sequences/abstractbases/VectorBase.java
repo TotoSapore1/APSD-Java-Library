@@ -40,8 +40,7 @@ abstract public class VectorBase<T extends VectorBase<T, Data>, Data> implements
 
         con.FoldForward((dat, acc) -> {
             arr[acc] = dat;
-            acc++;
-            return acc;
+            return acc + 1;
         }, 0);
     }
 
@@ -131,7 +130,7 @@ abstract public class VectorBase<T extends VectorBase<T, Data>, Data> implements
     // VectorBIterator
     protected class VectorBIterator implements MutableBackwardIterator<Data> {
 
-        protected long curr = Size().Decrement().ToLong();
+        protected long curr = Size().ToLong() - 1L;;
 
         @Override
         public Data DataNPrev() {
@@ -159,7 +158,7 @@ abstract public class VectorBase<T extends VectorBase<T, Data>, Data> implements
 
         @Override
         public void Reset() {
-            curr = Size().Decrement().ToLong();
+            curr = Size().ToLong() -1L;
         }
 
         @Override

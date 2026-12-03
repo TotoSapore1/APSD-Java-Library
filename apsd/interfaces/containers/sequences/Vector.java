@@ -118,8 +118,8 @@ public interface Vector<T extends Vector<T, Data>, Data> extends ReallocableCont
 
     // Size
     @Override
-    default Natural Size() {
-        return MutableSequence.super.Size();
+    default Natural Size() { //todo ciro
+        return ReallocableContainer.super.Size();
     }
 
     /* ************************************************************************ */

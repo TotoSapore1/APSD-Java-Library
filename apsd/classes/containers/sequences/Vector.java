@@ -1,25 +1,42 @@
 package apsd.classes.containers.sequences;
 
-// import apsd.classes.containers.sequences.abstractbases.LinearVectorBase;
-// import apsd.classes.utilities.Natural;
-// import apsd.interfaces.containers.base.TraversableContainer;
+import apsd.classes.containers.sequences.abstractbases.LinearVectorBase;
+import apsd.classes.utilities.Natural;
+import apsd.interfaces.containers.base.TraversableContainer;
 
-/** Object: Concrete (static linear) vector implementation. */
-public class Vector<Data> {
-  // Must extend LinearVectorBase.
+/**
+ * Object: Concrete (static linear) vector implementation.
+ */
+public class Vector<Data> extends LinearVectorBase<Vector<Data>, Data> {
+    // Must extend LinearVectorBase.
 
-  /* ************************************************************************ */
-  /* Fields and constructors                                                  */
-  /* ************************************************************************ */
+    /* ************************************************************************ */
+    /* Fields and constructors                                                  */
+    /* ************************************************************************ */
 
-  // Vector()
-  // Vector(Natural inisize)
-  // Vector(TraversableContainer<?, Data> con)
+    // Vector()
+    public Vector() {
+        super();
+    }
 
-  /* ************************************************************************ */
-  /* Override specific member functions from Container                        */
-  /* ************************************************************************ */
+    // Vector(Natural inisize)
+    public Vector(Natural inisize) {
+        super(inisize);
+    }
 
-  // Empty
+    // Vector(TraversableContainer<?, Data> con)
+    public Vector(TraversableContainer<?, Data> con) {
+        super(con);
+    }
+
+    /* ************************************************************************ */
+    /* Override specific member functions from Container                        */
+    /* ************************************************************************ */
+
+    // Empty
+    @Override
+    public Vector<Data> Empty() {
+        return new Vector<>();
+    }
 
 }
