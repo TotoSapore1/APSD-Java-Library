@@ -1,25 +1,42 @@
 package apsd.classes.containers.sequences;
 
-// import apsd.classes.containers.sequences.abstractbases.DynLinearVectorBase;
-// import apsd.classes.utilities.Natural;
-// import apsd.interfaces.containers.base.TraversableContainer;
+import apsd.classes.containers.sequences.abstractbases.DynLinearVectorBase;
+import apsd.classes.utilities.Natural;
+import apsd.interfaces.containers.base.TraversableContainer;
 
-/** Object: Concrete dynamic (linear) vector implementation. */
-public class DynVector<Data> {
-  // Must extend DynLinearVectorBase.
+/**
+ * Object: Concrete dynamic (linear) vector implementation.
+ */
+public class DynVector<Data> extends DynLinearVectorBase<DynVector<Data>, Data> {
+    // Must extend DynLinearVectorBase.
 
-  /* ************************************************************************ */
-  /* Fields and constructors                                                  */
-  /* ************************************************************************ */
+    /* ************************************************************************ */
+    /* Fields and constructors                                                  */
+    /* ************************************************************************ */
 
-  // DynVector()
-  // DynVector(Natural inisize)
-  // DynVector(TraversableContainer<?, Data> con)
+    // DynVector()
+    public DynVector() {
+        super();
+    }
 
-  /* ************************************************************************ */
-  /* Override specific member functions from Container                        */
-  /* ************************************************************************ */
+    // DynVector(Natural inisize)
+    public DynVector(Natural inisize) {
+        super(inisize);
+    }
 
-  // Empty
+    // DynVector(TraversableContainer<?, Data> con)
+    public DynVector(TraversableContainer<?, Data> con) {
+        super(con);
+    }
+
+    /* ************************************************************************ */
+    /* Override specific member functions from Container                        */
+    /* ************************************************************************ */
+
+    // Empty
+    @Override
+    public DynVector<Data> Empty() {
+        return new DynVector<>();
+    }
 
 }

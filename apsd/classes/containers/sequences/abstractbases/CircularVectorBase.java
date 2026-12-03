@@ -1,51 +1,107 @@
 package apsd.classes.containers.sequences.abstractbases;
 
-// import apsd.classes.utilities.Natural;
-// import apsd.interfaces.containers.base.TraversableContainer;
+import apsd.classes.utilities.Natural;
+import apsd.interfaces.containers.base.TraversableContainer;
 
-/** Object: Abstract (static) circular vector base implementation. */
-abstract public class CircularVectorBase<T, Data> {
-  // Must extend VectorBase.
-  // T must have a recursive bound.
+/**
+ * Object: Abstract (static) circular vector base implementation.
+ */
+abstract public class CircularVectorBase<T extends CircularVectorBase<T, Data>, Data> extends VectorBase<T, Data> {
+    // Must extend VectorBase.
+    // T must have a recursive bound.
 
-  /* ************************************************************************ */
-  /* Fields and constructors                                                  */
-  /* ************************************************************************ */
+    /* ************************************************************************ */
+    /* Fields and constructors                                                  */
+    /* ************************************************************************ */
 
-  // protected long start = 0L;
-  // CircularVectorBase()
-  // CircularVectorBase(Natural inisize)
-  // CircularVectorBase(TraversableContainer<?, Data> con)
+    // protected long start = 0L;
+    protected long start = 0L;
 
-  /* ************************************************************************ */
-  /* Specific member functions of CircularVectorBase                          */
-  /* ************************************************************************ */
+    // CircularVectorBase()
+    public CircularVectorBase() {
+        super();
+    }
 
-  // ArrayAlloc
+    // CircularVectorBase(Natural inisize)
+    public CircularVectorBase(Natural inisize) {
+        super(inisize);
+    }
 
-  /* ************************************************************************ */
-  /* Override specific member functions from ReallocableContainer             */
-  /* ************************************************************************ */
+    // CircularVectorBase(TraversableContainer<?, Data> con)
+    public CircularVectorBase(TraversableContainer<?, Data> con) {
+        super(con);
+    }
 
-  // Realloc
+    /* ************************************************************************ */
+    /* Specific member functions of CircularVectorBase                          */
+    /* ************************************************************************ */
 
-  /* ************************************************************************ */
-  /* Override specific member functions from Sequence                         */
-  /* ************************************************************************ */
+    // ArrayAlloc
+    @Override
+    protected void ArrayAlloc(Natural dim) {
+        super.ArrayAlloc(dim);
+        start = 0L;
+    }
 
-  // GetAt
+    /* ************************************************************************ */
+    /* Override specific member functions from ReallocableContainer             */
+    /* ************************************************************************ */
 
-  /* ************************************************************************ */
-  /* Override specific member functions from MutableSequence                  */
-  /* ************************************************************************ */
+    // Realloc
+    @Override
+    public void Realloc(Natural newsize) {
+        if (newsize == null) {
+            throw new NullPointerException("iL natural non puo essere null");
+        }
 
-  // SetAt
+        Data[] tmp = arr;
+        long tmpstart = start;
+        ArrayAlloc(newsize);
 
-  /* ************************************************************************ */
-  /* Specific member functions of Vector                                      */
-  /* ************************************************************************ */
+        int i = 0;
+        int min = Math.min(arr.length, tmp.length);
 
-  // ShiftLeft
-  // ShiftRight
+        while (i < min) {
+            arr[i] = tmp[(int) ((tmpstart + i) % Capacity().ToLong())];
+            i++;
+        }
+
+    }
+
+    /* ************************************************************************ */
+    /* Override specific member functions from Sequence                         */
+    /* ************************************************************************ */
+
+    // GetAt
+    @Override
+    public Data GetAt(Natural pos) {
+        long index = ExcIfOutOfBound(pos);
+
+        return arr[(int) ((start + index) % Capacity().ToLong())];
+    }
+
+    /* ************************************************************************ */
+    /* Override specific member functions from MutableSequence                  */
+    /* ************************************************************************ */
+
+    // SetAt
+    @Override
+    public void SetAt(Data dat, Natural pos) {
+        long index = ExcIfOutOfBound(pos);
+
+        arr[(int) ((start + index) % Capacity().ToLong())] = dat;
+    }
+
+    /* ************************************************************************ */
+    /* Specific member functions of Vector                                      */
+    /* ************************************************************************ */
+
+    // ShiftLeft
+
+    // ShiftRight
+    //@Override
+    //public void ShiftRigth(Natural pos, Natural num){
+
+    //}
 
 }
