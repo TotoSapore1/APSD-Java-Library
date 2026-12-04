@@ -112,10 +112,11 @@ abstract public class DynLinearVectorBase<T extends DynLinearVectorBase<T, Data>
         if (dim == null) {
             throw new NullPointerException("Il Naturale non puo essere null");
         }
-
-        if (dim.ToLong() < size) {
-            size -= dim.ToLong();
+        if (dim.ToLong() > size) {
+            throw new ArithmeticException("La size non può diventare negativa");
         }
+
+        size -= dim.ToLong();
         Shrink();
     }
 }
