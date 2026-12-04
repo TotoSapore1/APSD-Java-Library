@@ -99,9 +99,23 @@ abstract public class CircularVectorBase<T extends CircularVectorBase<T, Data>, 
     // ShiftLeft
 
     // ShiftRight
-    //@Override
-    //public void ShiftRigth(Natural pos, Natural num){
+    @Override
+    public void ShiftRight(Natural pos, Natural num){
+        if (pos == null || num == null){
+            throw new NullPointerException("I numeri naturali non possono essere null");
+        }
 
-    //}
+        if (pos >= Size() || num == 0 || num >= Size() - pos || pos >= Size() - pos - num){
+            super.ShiftRight(pos, num);
+            return;
+        }
+
+        long newstart = (start - num + Capacity()) % Capacity();
+
+        for (int i = 0; i < ; i++) {
+
+        }
+
+    }
 
 }
