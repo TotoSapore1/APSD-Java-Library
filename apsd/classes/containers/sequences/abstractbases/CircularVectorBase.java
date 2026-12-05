@@ -62,7 +62,7 @@ abstract public class CircularVectorBase<T extends CircularVectorBase<T, Data>, 
         int min = Math.min(arr.length, tmp.length);
 
         while (i < min) {
-            arr[i] = tmp[(int) ((tmpstart + i) % Capacity().ToLong())];
+            arr[i] = tmp[(int) ((tmpstart + i) % tmp.length)];
             i++;
         }
 
@@ -97,25 +97,74 @@ abstract public class CircularVectorBase<T extends CircularVectorBase<T, Data>, 
     /* ************************************************************************ */
 
     // ShiftLeft
-
-    // ShiftRight
     @Override
-    public void ShiftRight(Natural pos, Natural num){
-        if (pos == null || num == null){
-            throw new NullPointerException("I numeri naturali non possono essere null");
+    public void ShiftLeft(Natural pos, Natural num) {
+        if (pos == null || num == null) throw new NullPointerException("Numero naturale non può essere null");
+
+        if (num.IsZero()) return;
+
+        long longPos = pos.ToLong();
+        long longNum = num.ToLong();
+        long longSize = Size().ToLong();
+        long longCapacity = Capacity().ToLong();
+
+        if (longPos >= longSize || longNum >= longSize || (longPos > longNum && longNum >= longSize - longPos)) {
+            super.ShiftLeft(pos, num);
+            return;
         }
 
-        if (pos >= Size() || num == 0 || num >= Size() - pos || pos >= Size() - pos - num){
+        long count = Math.max(0L, longPos - longNum);
+        long newStart = (start + longNum) % longCapacity;
+        long rdr = (start + count - 1 + longCapacity) % longCapacity;
+        long wrt = (newStart + count - 1 + longCapacity) % longCapacity;
+
+        for (long i = 0; i < count; i++) {
+            arr[(int) wrt] = arr[(int) rdr];
+            rdr = (rdr - 1 + longCapacity) % longCapacity;
+            wrt = (wrt - 1 + longCapacity) % longCapacity;
+        }
+
+        start = newStart;
+
+        long nullPos = (start + longSize - longNum) % longCapacity;
+        for (long i = 0; i < longNum; i++) {
+            arr[(int) nullPos] = null;
+            nullPos = (nullPos + 1) % longCapacity;
+        }
+    }
+
+    //ShiftRight
+    @Override
+    public void ShiftRight(Natural pos, Natural num) {
+        if (pos == null || num == null) throw new NullPointerException("Numero naturale non può essere null");
+
+        if (num.IsZero()) return;
+
+        long longPos = pos.ToLong();
+        long longNum = num.ToLong();
+        long longSize = Size().ToLong();
+        long longCapacity = Capacity().ToLong();
+
+        if (longPos >= longSize || longNum >= longSize - longPos || longPos >= longSize - longPos - longNum) {
             super.ShiftRight(pos, num);
             return;
         }
 
-        long newstart = (start - num + Capacity()) % Capacity();
+        long newStart = (start - longNum + longCapacity) % longCapacity;
+        long rdr = start;
+        long wrt = newStart;
 
-        for (int i = 0; i < ; i++) {
-
+        for (long i = 0; i < longPos; i++) {
+            arr[(int) wrt] = arr[(int) rdr];
+            rdr = (rdr + 1) % longCapacity;
+            wrt = (wrt + 1) % longCapacity;
         }
 
-    }
+        while (wrt != rdr) {
+            arr[(int) wrt] = null;
+            wrt = (wrt + 1) % longCapacity;
+        }
 
+        start = newStart;
+    }
 }
