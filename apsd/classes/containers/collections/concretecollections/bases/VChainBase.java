@@ -106,33 +106,31 @@ abstract public class VChainBase<T extends VChainBase<T, Data>, Data> implements
             return false;
         }
 
-        long nulls = 0L;
+        long nullcnt = 0L;
         MutableForwardIterator<Data> wrt = vec.FIterator();
 
         while (wrt.IsValid()) {
             if (!fun.Apply(wrt.GetCurrent())) {
                 wrt.SetCurrent(null);
-                nulls++;
+                nullcnt++;
             }
             wrt.Next();
         }
 
-        if (nulls != 0L) {
+        if (nullcnt != 0L) {
             wrt.Reset();
             MutableForwardIterator<Data> rdr = vec.FIterator();
 
             while (rdr.IsValid()) {
-                Data curr = rdr.GetCurrent();
-
-                if (curr != null) {
+                if (rdr.GetCurrent() != null) {
                     rdr.SetCurrent(null);
-                    wrt.SetCurrent(curr);
+                    wrt.SetCurrent(rdr.GetCurrent());
                     wrt.Next();
                 }
                 rdr.Next();
             }
 
-            vec.Reduce(Natural.Of(nulls));
+            vec.Reduce(Natural.Of(nullcnt));
             return true;
         }
         return false;
