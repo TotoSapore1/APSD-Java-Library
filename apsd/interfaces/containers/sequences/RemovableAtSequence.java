@@ -24,7 +24,7 @@ public interface RemovableAtSequence<T extends RemovableAtSequence<T, Data>, Dat
     abstract Data AtNRemove(Natural pos);
 
     // RemoveFirst
-    default void RemoveFirst(Natural pos) {
+    default void RemoveFirst() {
         this.AtNRemove(Natural.ZERO);
     }
 

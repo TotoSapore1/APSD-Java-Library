@@ -85,7 +85,6 @@ abstract public class LLChainBase<T extends LLChainBase<T, Data>, Data> implemen
             curr = curr.Get().GetNext();
             return next;
         }
-
     }
 
     // FRefIterator
@@ -94,7 +93,7 @@ abstract public class LLChainBase<T extends LLChainBase<T, Data>, Data> implemen
     }
 
     // ListBRefIterator
-    protected class ListBRefIterator implements BackwardIterator<Box<LLNode<Data>>> { // TODO
+    protected class ListBRefIterator implements BackwardIterator<Box<LLNode<Data>>> {
 
         protected long curr = -1L;
         protected Vector<Box<LLNode<Data>>> vec = null;
@@ -180,31 +179,226 @@ abstract public class LLChainBase<T extends LLChainBase<T, Data>, Data> implemen
     /* ************************************************************************ */
 
     // Remove
+    @Override
+    public boolean Remove(Data dat) {
+        if (dat == null) {
+            return false;
+        }
+        final Box<LLNode<Data>> prev = new Box<>();
+        return FRefIterator().ForEachForward(box -> {
+            LLNode<Data> node = box.Get();
+            if (tailref.Get() == node) {
+                tailref.Set(prev.Get());
+            }
+            size.Decrement();
+            return true;
+        });
+    }
 
     /* ************************************************************************ */
     /* Override specific member functions from IterableContainer */
     /* ************************************************************************ */
 
     // ListFIterator
+    protected class ListFIterator implements MutableForwardIterator<Data> {
+
+        protected final ForwardIterator<Box<LLNode<Data>>> itr;
+
+        public ListFIterator() {
+            itr = FRefIterator();
+        }
+
+        public ListFIterator(ListFIterator itr2) {
+            itr = itr2.itr;
+        }
+
+        @Override
+        public boolean IsValid() {
+            return itr.IsValid();
+        }
+
+        @Override
+        public void Reset() {
+            itr.Reset();
+        }
+
+        @Override
+        public Data GetCurrent() {
+            return itr.GetCurrent().Get().Get();
+        }
+
+        @Override
+        public Data DataNNext() {
+            return itr.DataNNext().Get().Get();
+        }
+
+        @Override
+        public void SetCurrent(Data dat) {
+            if (dat == null) {
+                throw new IllegalArgumentException("Il dato non puo essere null");
+            }
+
+            itr.GetCurrent().Get().Set(dat);
+        }
+    }
+
     // FIterator
+    public ForwardIterator<Data> FIterator() {
+        return new ListFIterator();
+    }
+
     // ListBIterator
+    protected class ListBIterator implements MutableBackwardIterator<Data> {
+
+        protected final BackwardIterator<Box<LLNode<Data>>> itr;
+
+        public ListBIterator() {
+            itr = BRefIterator();
+        }
+
+        public ListBIterator(ListBIterator itr2) {
+            itr = itr2.itr;
+        }
+
+        @Override
+        public boolean IsValid() {
+            return itr.IsValid();
+        }
+
+        @Override
+        public void Reset() {
+            itr.Reset();
+        }
+
+        @Override
+        public Data GetCurrent() {
+            return itr.GetCurrent().Get().Get();
+        }
+
+        @Override
+        public Data DataNPrev() {
+            return itr.DataNPrev().Get().Get();
+        }
+
+        @Override
+        public void SetCurrent(Data dat) {
+            if (dat == null) {
+                throw new IllegalArgumentException("Il dato non puo essere null");
+            }
+
+            itr.GetCurrent().Get().Set(dat);
+        }
+    }
+
     // BIterator
+    public BackwardIterator<Data> BIterator() {
+        return new ListBIterator();
+    }
 
     /* ************************************************************************ */
     /* Override specific member functions from Sequence */
     /* ************************************************************************ */
 
     // GetFirst
+    @Override
+    public Data GetFirst() {
+        if (Size().IsNotZero()) {
+            return headref.Get().Get();
+        } else
+            throw new IndexOutOfBoundsException("Lista vuota");
+    }
+
     // GetLast
+    @Override
+    public Data GetLast() {
+        if (Size().IsNotZero()) {
+            return tailref.Get().Get();
+        } else
+            throw new IndexOutOfBoundsException("Lista vuota");
+    }
+
     // SubSequence
 
     /* ************************************************************************ */
     /* Override specific member functions from RemovableAtSequence */
     /* ************************************************************************ */
 
+    // RemoveFirst
+    @Override
+    public void RemoveFirst() {
+        FirstNRemove();
+    }
+
+    // RemoveLast
+    @Override
+    public void RemoveLast() {
+        LastNRemove();
+    }
+
     // AtNRemove
+    @Override
+    public Data AtNRemove(Natural pos) {
+        long lpos = ExcIfOutOfBound(pos);
+
+        if (lpos == 0L) {
+            FirstNRemove();
+        }
+        if (lpos == Size().ToLong() - 1L) {
+            LastNRemove();
+        }
+
+        ForwardIterator<Box<LLNode<Data>>> itr = FRefIterator();
+        itr.Next(lpos);
+
+        Box<LLNode<Data>> box = itr.GetCurrent();
+        LLNode<Data> node = box.Get();
+
+        box.Set(node.GetNext().Get());
+        size.Decrement();
+        return node.Get();
+    }
+
     // FirstNRemove
+    @Override
+    public Data FirstNRemove() {
+        if (Size().IsZero()) {
+            throw new NullPointerException("lista vuota");
+        }
+
+        LLNode<Data> node = headref.Get();
+
+        if (Size().IsOne()) { // TODO vedere sto fatto di ISone
+
+            headref.Set(null);
+            tailref.Set(null);
+
+        } else
+            headref.Set(node.GetNext().Get());
+
+        size.Decrement();
+        return node.Get();
+    }
+
     // LastNRemove
+    @Override
+    public Data LastNRemove() {
+        if (Size().IsZero()) {
+            throw new NullPointerException("lista vuota");
+        }
+
+        if (headref.Get() == tailref.Get()) {
+            return FirstNRemove();
+        }
+        BackwardIterator<Box<LLNode<Data>>> itr = BRefIterator();
+        Box<LLNode<Data>> lastBox = itr.DataNPrev();
+        Data dat = lastBox.Get().Get();
+
+        lastBox.Set(null);
+        tailref.Set(itr.GetCurrent().Get());
+
+        size.Decrement();
+        return dat;
+    }
 
     /* ************************************************************************ */
     /* Override specific member functions from Collection */
