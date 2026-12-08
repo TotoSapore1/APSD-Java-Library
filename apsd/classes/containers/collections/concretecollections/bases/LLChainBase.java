@@ -318,6 +318,30 @@ abstract public class LLChainBase<T extends LLChainBase<T, Data>, Data> implemen
     }
 
     // SubSequence
+    @Override
+    public T SubSequence(Natural from, Natural to) { // TODO
+        long idxFrom = ExcIfOutOfBound(from);
+        long idxTo = ExcIfOutOfBound(to);
+
+        T subseq = Empty();
+        if (idxFrom > idxTo) {
+            return subseq;
+        }
+
+        Box<Long> curIdx = new Box<>(0L);
+        TraverseForward(dat -> {
+            long i = curIdx.Get();
+            if (i > idxTo) {
+                return true;
+            }
+            if (i >= idxFrom) {
+                subseq.Insert(dat);
+            }
+            curIdx.Set(i + 1);
+            return false;
+        });
+        return subseq;
+    }
 
     /* ************************************************************************ */
     /* Override specific member functions from RemovableAtSequence */
@@ -405,5 +429,35 @@ abstract public class LLChainBase<T extends LLChainBase<T, Data>, Data> implemen
     /* ************************************************************************ */
 
     // Filter
+    @Override
+    public boolean Filter(Predicate<Data> fun) { //TODO
+        if (fun == null) {
+            return false;
+        }
 
+        MutableNatural oldSize = size;
+
+        ForwardIterator<Box<LLNode<Data>>> itr = FRefIterator();
+        LLNode<Data> prev = null;
+
+        while (itr.IsValid()) {
+            Box<LLNode<Data>> box = itr.GetCurrent();
+            LLNode<Data> node = box.Get();
+
+            if (fun.Apply(node.Get())) {
+                prev = node;
+                itr.Next();
+            } else {
+                box.Set(node.GetNext().Get());
+                if (tailref.Get() == node) {
+                    tailref.Set(prev);
+                }
+                size.Decrement();
+            }
+        }
+        if (oldSize != size) {
+            return true;
+        } else
+            return false;
+    }
 }
