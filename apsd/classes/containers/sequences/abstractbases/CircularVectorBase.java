@@ -108,17 +108,17 @@ abstract public class CircularVectorBase<T extends CircularVectorBase<T, Data>, 
         long longSize = Size().ToLong();
         long longCapacity = Capacity().ToLong();
 
-        if (longPos >= longSize || longNum >= longSize || (longPos > longNum && longNum >= longSize - longPos)) {
+        if (longPos >= longSize || longNum >= longSize || longPos >= longSize - longPos - longNum) {
             super.ShiftLeft(pos, num);
             return;
         }
 
-        long count = Math.max(0L, longPos - longNum);
+        long oldStart = start;
         long newStart = (start + longNum) % longCapacity;
-        long rdr = (start + count - 1 + longCapacity) % longCapacity;
-        long wrt = (newStart + count - 1 + longCapacity) % longCapacity;
+        long rdr = (oldStart + longPos - 1 + longCapacity) % longCapacity;
+        long wrt = (newStart + longPos - 1 + longCapacity) % longCapacity;
 
-        for (long i = 0; i < count; i++) {
+        for (long i = 0; i < longPos; i++) {
             arr[(int) wrt] = arr[(int) rdr];
             rdr = (rdr - 1 + longCapacity) % longCapacity;
             wrt = (wrt - 1 + longCapacity) % longCapacity;
@@ -126,7 +126,7 @@ abstract public class CircularVectorBase<T extends CircularVectorBase<T, Data>, 
 
         start = newStart;
 
-        long nullPos = (start + longSize - longNum) % longCapacity;
+        long nullPos = oldStart;
         for (long i = 0; i < longNum; i++) {
             arr[(int) nullPos] = null;
             nullPos = (nullPos + 1) % longCapacity;

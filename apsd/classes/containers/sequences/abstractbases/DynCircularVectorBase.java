@@ -32,7 +32,9 @@ abstract public class DynCircularVectorBase<T extends DynCircularVectorBase<T, D
     // DynCircularVectorBase(TraversableContainer<?, Data> con)
     protected DynCircularVectorBase(TraversableContainer<?, Data> con) {
         super(con);
-        size = con.Size().ToLong();
+        if (con != null) {
+            size = con.Size().ToLong();
+        }
     }
 
     /* ************************************************************************ */
@@ -71,6 +73,7 @@ abstract public class DynCircularVectorBase<T extends DynCircularVectorBase<T, D
     /* ************************************************************************ */
 
     // Realloc
+    @Override
     public void Realloc(Natural newsize) {
         if (newsize == null) {
             throw new NullPointerException("Il Natural non puo essere null");
@@ -85,9 +88,10 @@ abstract public class DynCircularVectorBase<T extends DynCircularVectorBase<T, D
         int min = Math.min(arr.length, oldsize);
 
         while (i < min) {
-            arr[i] = tmp[(int) ((tmpstart + 1) % tmp.length)];
+            arr[i] = tmp[(int) ((tmpstart + i) % tmp.length)];
             i++;
         }
+        size = min;
     }
 
     /* ************************************************************************ */

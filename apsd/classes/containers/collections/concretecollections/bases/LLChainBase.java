@@ -104,12 +104,15 @@ abstract public class LLChainBase<T extends LLChainBase<T, Data>, Data> implemen
 
         public ListBRefIterator(ListBRefIterator ref) {
             curr = ref.curr;
-            vec = new Vector<>(ref.vec);
+            if (ref.vec != null) {
+                vec = new Vector<>(ref.vec);
+            } else
+                vec = null;
         }
 
         @Override
         public boolean IsValid() {
-            if (curr < 0 && curr >= Size().ToLong()) {
+            if (curr < 0 || curr >= Size().ToLong()) {
                 return false;
             } else
                 return true;
@@ -187,11 +190,16 @@ abstract public class LLChainBase<T extends LLChainBase<T, Data>, Data> implemen
         final Box<LLNode<Data>> prev = new Box<>();
         return FRefIterator().ForEachForward(box -> {
             LLNode<Data> node = box.Get();
-            if (tailref.Get() == node) {
-                tailref.Set(prev.Get());
+            if (node.Get().equals(dat)) {
+                box.Set(node.GetNext().Get());
+                if (tailref.Get() == node) {
+                    tailref.Set(prev.Get());
+                }
+                size.Decrement();
+                return true;
             }
-            size.Decrement();
-            return true;
+            prev.Set(node);
+            return false;
         });
     }
 
@@ -365,10 +373,10 @@ abstract public class LLChainBase<T extends LLChainBase<T, Data>, Data> implemen
         long lpos = ExcIfOutOfBound(pos);
 
         if (lpos == 0L) {
-            FirstNRemove();
+            return FirstNRemove();
         }
         if (lpos == Size().ToLong() - 1L) {
-            LastNRemove();
+            return LastNRemove();
         }
 
         ForwardIterator<Box<LLNode<Data>>> itr = FRefIterator();
@@ -386,7 +394,7 @@ abstract public class LLChainBase<T extends LLChainBase<T, Data>, Data> implemen
     @Override
     public Data FirstNRemove() {
         if (Size().IsZero()) {
-            throw new NullPointerException("lista vuota");
+            throw new IndexOutOfBoundsException("lista vuota");
         }
 
         LLNode<Data> node = headref.Get();
@@ -407,7 +415,7 @@ abstract public class LLChainBase<T extends LLChainBase<T, Data>, Data> implemen
     @Override
     public Data LastNRemove() {
         if (Size().IsZero()) {
-            throw new NullPointerException("lista vuota");
+            throw new IndexOutOfBoundsException("lista vuota");
         }
 
         if (headref.Get() == tailref.Get()) {
@@ -430,12 +438,12 @@ abstract public class LLChainBase<T extends LLChainBase<T, Data>, Data> implemen
 
     // Filter
     @Override
-    public boolean Filter(Predicate<Data> fun) { //TODO
+    public boolean Filter(Predicate<Data> fun) { // TODO
         if (fun == null) {
             return false;
         }
 
-        MutableNatural oldSize = size;
+        long oldSize = size.ToLong();
 
         ForwardIterator<Box<LLNode<Data>>> itr = FRefIterator();
         LLNode<Data> prev = null;
@@ -455,7 +463,7 @@ abstract public class LLChainBase<T extends LLChainBase<T, Data>, Data> implemen
                 size.Decrement();
             }
         }
-        if (oldSize != size) {
+        if (oldSize != size.ToLong()) {
             return true;
         } else
             return false;

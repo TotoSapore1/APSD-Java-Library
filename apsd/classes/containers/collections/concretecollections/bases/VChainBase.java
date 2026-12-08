@@ -123,8 +123,9 @@ abstract public class VChainBase<T extends VChainBase<T, Data>, Data> implements
 
             while (rdr.IsValid()) {
                 if (rdr.GetCurrent() != null) {
+                    Data dat = rdr.GetCurrent();
                     rdr.SetCurrent(null);
-                    wrt.SetCurrent(rdr.GetCurrent());
+                    wrt.SetCurrent(dat);
                     wrt.Next();
                 }
                 rdr.Next();
