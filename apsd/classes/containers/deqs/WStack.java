@@ -106,11 +106,8 @@ public class WStack<Data> implements Stack<WStack<Data>, Data> {
     // TopNSwap
     @Override
     public Data TopNSwap(Data dat) {
-        if (lst.IsEmpty()) {
+        if (dat == null || lst.IsEmpty()) {
             return null;
-        }
-        if (dat == null) {
-            return lst.FirstNRemove();
         }
         return lst.GetNSetFirst(dat);
     }
