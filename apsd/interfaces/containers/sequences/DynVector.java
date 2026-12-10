@@ -3,12 +3,14 @@ package apsd.interfaces.containers.sequences;
 import apsd.classes.utilities.Natural;
 import apsd.interfaces.containers.base.ResizableContainer;
 
-public interface DynVector<T extends DynVector<T, Data>, Data> extends ResizableContainer<T>, InsertableAtSequence<T, Data>, RemovableAtSequence<T, Data>, Vector<T, Data> {
-    // Must extend ResizableContainer, InsertableAtSequence, RemovableAtSequence, and Vector.
+public interface DynVector<T extends DynVector<T, Data>, Data>
+        extends ResizableContainer<T>, InsertableAtSequence<T, Data>, RemovableAtSequence<T, Data>, Vector<T, Data> {
+    // Must extend ResizableContainer, InsertableAtSequence, RemovableAtSequence,
+    // and Vector.
     // T must have a recursive bound.
 
     /* ************************************************************************ */
-    /* Override specific member functions from InsertableAtSequence             */
+    /* Override specific member functions from InsertableAtSequence */
     /* ************************************************************************ */
 
     // InsertAt
@@ -27,7 +29,7 @@ public interface DynVector<T extends DynVector<T, Data>, Data> extends Resizable
     }
 
     /* ************************************************************************ */
-    /* Override specific member functions from RemovableAtSequence              */
+    /* Override specific member functions from RemovableAtSequence */
     /* ************************************************************************ */
 
     // AtNRemove
@@ -42,7 +44,7 @@ public interface DynVector<T extends DynVector<T, Data>, Data> extends Resizable
     }
 
     /* ************************************************************************ */
-    /* Override specific member functions from Container                        */
+    /* Override specific member functions from Container */
     /* ************************************************************************ */
 
     // Size
@@ -50,12 +52,27 @@ public interface DynVector<T extends DynVector<T, Data>, Data> extends Resizable
     abstract Natural Size();
 
     /* ************************************************************************ */
-    /* Override specific member functions from Sequence                         */
+    /* Override specific member functions from Sequence */
     /* ************************************************************************ */
 
     // SubSequence
     @Override
     default T SubSequence(Natural from, Natural to) {
-        return Vector.super.SubSequence(from, to);
+        if (from == null || to == null) {
+            throw new NullPointerException("I numeri Naturali non possono essere Null");
+        }
+
+        T seq = Empty();
+
+        if (from.compareTo(to) <= 0 && to.compareTo(Size()) < 0) {
+            seq.Expand(Natural.Of(to.ToLong() - from.ToLong() + 1));
+            Natural wrt = Natural.ZERO;
+            while (from.compareTo(to) <= 0) {
+                seq.SetAt(GetAt(from), wrt);
+                from = from.Increment();
+                wrt = wrt.Increment();
+            }
+        }
+        return seq;
     }
 }

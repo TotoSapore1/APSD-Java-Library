@@ -31,7 +31,7 @@ public interface Collection<T extends Collection<T, Data>, Data> extends Clearab
     default void RemoveOccurrences(Data dat) {
         if (dat != null) {
             Filter(curr -> {
-                return curr != dat;
+                return !dat.equals(curr);
             });
         }
     }
