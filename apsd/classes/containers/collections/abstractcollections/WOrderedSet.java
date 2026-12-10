@@ -1,33 +1,53 @@
 package apsd.classes.containers.collections.abstractcollections;
 
-// import apsd.classes.containers.collections.abstractcollections.bases.WOrderedSetBase;
-// import apsd.classes.containers.collections.concretecollections.VSortedChain;
-// import apsd.interfaces.containers.base.TraversableContainer;
-// import apsd.interfaces.containers.collections.ordered.SortedChain;
+import apsd.classes.containers.collections.abstractcollections.bases.WOrderedSetBase;
+import apsd.classes.containers.collections.concretecollections.VSortedChain;
+import apsd.interfaces.containers.base.TraversableContainer;
+import apsd.interfaces.containers.collections.ordered.SortedChain;
 
 /** Object: Wrapper ordered set implementation via ordered chain. */
-public class WOrderedSet<Data> {
-  // Must extend WOrderedSetBase.
-  // Data must extend Comparable.
+public class WOrderedSet<Data extends Comparable<? super Data>>
+        extends WOrderedSetBase<WOrderedSet<Data>, Data, SortedChain<?, Data>> {
+    // Must extend WOrderedSetBase.
+    // Data must extend Comparable.
 
-  /* ************************************************************************ */
-  /* Fields and constructors                                                  */
-  /* ************************************************************************ */
+    /* ************************************************************************ */
+    /* Fields and constructors */
+    /* ************************************************************************ */
 
-  // WOrderedSet()
-  // WOrderedSet(TraversableContainer<?, Data> con)
-  // WOrderedSet(SortedChain<?, Data> chn, TraversableContainer<?, Data> con)
+    // WOrderedSet()
+    public WOrderedSet() {
+        super();
+    }
 
-  /* ************************************************************************ */
-  /* Specific member functions of WOrderedSet                                 */
-  /* ************************************************************************ */
+    // WOrderedSet(TraversableContainer<?, Data> con)
+    public WOrderedSet(TraversableContainer<?, Data> con) {
+        super(con);
+    }
 
-  // ChainAlloc
+    // WOrderedSet(SortedChain<?, Data> chn, TraversableContainer<?, Data> con)
+    public WOrderedSet(SortedChain<?, Data> chn, TraversableContainer<?, Data> con) {
+        super(chn, con);
+    }
 
-  /* ************************************************************************ */
-  /* Override specific member functions from Container                        */
-  /* ************************************************************************ */
+    /* ************************************************************************ */
+    /* Specific member functions of WOrderedSet */
+    /* ************************************************************************ */
 
-  // Empty
+    // ChainAlloc
+    @Override
+    protected void ChainAlloc() {
+        chn = new VSortedChain<>();
+    }
+
+    /* ************************************************************************ */
+    /* Override specific member functions from Container */
+    /* ************************************************************************ */
+
+    // Empty
+    @Override
+    public WOrderedSet<Data> Empty() {
+        return new WOrderedSet<>();
+    }
 
 }

@@ -1,71 +1,126 @@
 package apsd.classes.containers.collections.abstractcollections.bases;
 
-// import apsd.classes.utilities.Natural;
-// import apsd.interfaces.containers.base.TraversableContainer;
-// import apsd.interfaces.containers.collections.Chain;
-// import apsd.interfaces.containers.collections.Collection;
-// import apsd.interfaces.containers.collections.Set;
-// import apsd.interfaces.containers.iterators.BackwardIterator;
-// import apsd.interfaces.containers.iterators.ForwardIterator;
-// import apsd.interfaces.traits.Predicate;
+import apsd.classes.utilities.Natural;
+import apsd.interfaces.containers.base.TraversableContainer;
+import apsd.interfaces.containers.collections.Chain;
+import apsd.interfaces.containers.collections.Collection;
+import apsd.interfaces.containers.collections.Set;
+import apsd.interfaces.containers.iterators.BackwardIterator;
+import apsd.interfaces.containers.iterators.ForwardIterator;
+import apsd.interfaces.traits.Predicate;
 
 /** Object: Abstract wrapper set base implementation via chain. */
-abstract public class WSetBase<T, Data, Chn> {
-  // Must implement Set.
-  // T must have a recursive bound.
-  // Chn must extend Chain.
+public abstract class WSetBase<T extends WSetBase<T, Data, Chn>, Data, Chn extends Chain<?, Data>>
+        implements Set<T, Data> {
+    // Must implement Set.
+    // T must have a recursive bound.
+    // Chn must extend Chain.
 
-  /* ************************************************************************ */
-  /* Fields and constructors                                                  */
-  /* ************************************************************************ */
+    /* ************************************************************************ */
+    /* Fields and constructors */
+    /* ************************************************************************ */
 
-  // protected Chn chn;
-  // WSetBase()
-  // WSetBase(TraversableContainer<?, Data> con)
-  // WSetBase(Chn chn, TraversableContainer<?, Data> con)
+    // protected Chn chn;
+    protected Chn chn;
 
-  /* ************************************************************************ */
-  /* Specific member functions of WSetBase                                    */
-  /* ************************************************************************ */
+    // WSetBase()
+    public WSetBase() {
+        ChainAlloc();
+    }
 
-  // ChainAlloc
+    // WSetBase(TraversableContainer<?, Data> con)
+    protected WSetBase(TraversableContainer<?, Data> con) {
+        ChainAlloc();
+        AllInserted(con);
+    }
 
-  /* ************************************************************************ */
-  /* Override specific member functions from Container                        */
-  /* ************************************************************************ */
+    // WSetBase(Chn chn, TraversableContainer<?, Data> con)
+    protected WSetBase(Chn chn, TraversableContainer<?, Data> con) {
+        if (chn == null) {
+            ChainAlloc();
+        } else
+            this.chn = chn;
 
-  // Size
+        AllInserted(con);
+    }
 
-  /* ************************************************************************ */
-  /* Override specific member functions from ClearableContainer               */
-  /* ************************************************************************ */
+    /* ************************************************************************ */
+    /* Specific member functions of WSetBase */
+    /* ************************************************************************ */
 
-  // Clear
+    // ChainAlloc
+    protected abstract void ChainAlloc();
 
-  /* ************************************************************************ */
-  /* Override specific member functions from InsertableContainer              */
-  /* ************************************************************************ */
+    /* ************************************************************************ */
+    /* Override specific member functions from Container */
+    /* ************************************************************************ */
 
-  // Insert
+    // Size
+    @Override
+    public Natural Size() {
+        return chn.Size();
+    }
 
-  /* ************************************************************************ */
-  /* Override specific member functions from RemovableContainer               */
-  /* ************************************************************************ */
+    /* ************************************************************************ */
+    /* Override specific member functions from ClearableContainer */
+    /* ************************************************************************ */
 
-  // Remove
+    // Clear
+    @Override
+    public void Clear() {
+        chn.Clear();
+    }
 
-  /* ************************************************************************ */
-  /* Override specific member functions from IterableContainer                */
-  /* ************************************************************************ */
+    /* ************************************************************************ */
+    /* Override specific member functions from InsertableContainer */
+    /* ************************************************************************ */
 
-  // FIterator
-  // BIterator
+    // Insert
+    @Override
+    public boolean Insert(Data dat) {
+        return chn.InsertIfAbsent(dat);
+    }
 
-  /* ************************************************************************ */
-  /* Override specific member functions from Collection                       */
-  /* ************************************************************************ */
+    /* ************************************************************************ */
+    /* Override specific member functions from RemovableContainer */
+    /* ************************************************************************ */
 
-  // Filter
-  // Intersection
+    // Remove
+    @Override
+    public boolean Remove(Data dat) {
+        return chn.Remove(dat);
+    }
+
+    /* ************************************************************************ */
+    /* Override specific member functions from IterableContainer */
+    /* ************************************************************************ */
+
+    // FIterator
+    @Override
+    public ForwardIterator<Data> FIterator() {
+        return chn.FIterator();
+    }
+
+    // BIterator
+    @Override
+    public BackwardIterator<Data> BIterator() {
+        return chn.BIterator();
+    }
+
+    /* ************************************************************************ */
+    /* Override specific member functions from Collection */
+    /* ************************************************************************ */
+
+    // Filter
+    @Override
+    public boolean Filter(Predicate<Data> fun) {
+        return chn.Filter(fun);
+    }
+
+    // Intersection
+    @Override
+    public void Intersection(Collection<?, Data> col) {
+        chn.Intersection(col);
+    }
 
 }

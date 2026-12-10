@@ -1,46 +1,140 @@
 package apsd.classes.containers.collections.abstractcollections.bases;
 
-// import apsd.interfaces.containers.base.TraversableContainer;
-// import apsd.interfaces.containers.collections.ordered.OrderedSet;
-// import apsd.interfaces.containers.collections.ordered.SortedChain;
+import apsd.interfaces.containers.base.TraversableContainer;
+import apsd.interfaces.containers.collections.ordered.OrderedSet;
+import apsd.interfaces.containers.collections.ordered.SortedChain;
 
 /** Object: Abstract wrapper set base implementation via chain. */
-abstract public class WOrderedSetBase<T, Data, Chn> {
-  // Must extend WSetBase.
-  // Must implement OrderedSet.
-  // T must have a recursive bound.
-  // Data must extend Comparable.
-  // Chn must extend SortedChain.
+abstract public class WOrderedSetBase<T extends WOrderedSetBase<T, Data, Chn>, Data extends Comparable<? super Data>, Chn extends SortedChain<?, Data>>
+        extends WSetBase<T, Data, Chn> implements OrderedSet<T, Data> {
+    // Must extend WSetBase.
+    // Must implement OrderedSet.
+    // T must have a recursive bound.
+    // Data must extend Comparable.
+    // Chn must extend SortedChain.
 
-  /* ************************************************************************ */
-  /* Fields and constructors                                                  */
-  /* ************************************************************************ */
+    /* ************************************************************************ */
+    /* Fields and constructors */
+    /* ************************************************************************ */
 
-  // WOrderedSetBase()
-  // WOrderedSetBase(TraversableContainer<?, Data> con)
-  // WOrderedSetBase(Chn chn, TraversableContainer<?, Data> con)
+    // WOrderedSetBase()
+    protected WOrderedSetBase() {
+        super();
+    }
 
-  /* ************************************************************************ */
-  /* Specific member functions of WOrderedSetBase                             */
-  /* ************************************************************************ */
+    // WOrderedSetBase(TraversableContainer<?, Data> con)
+    protected WOrderedSetBase(TraversableContainer<?, Data> con) {
+        super(con);
+    }
 
-  // IsEqual
+    // WOrderedSetBase(Chn chn, TraversableContainer<?, Data> con)
+    protected WOrderedSetBase(Chn chn, TraversableContainer<?, Data> con) {
+        super(chn, con);
+    }
 
-  /* ************************************************************************ */
-  /* Override specific member functions from OrderedSet                       */
-  /* ************************************************************************ */
+    /* ************************************************************************ */
+    /* Specific member functions of WOrderedSetBase */
+    /* ************************************************************************ */
 
-  // Min
-  // RemoveMin
-  // MinNRemove
-  // Max
-  // RemoveMax
-  // MaxNRemove
-  // Predecessor
-  // RemovePredecessor
-  // PredecessorNRemove
-  // Successor
-  // RemoveSuccessor
-  // SuccessorNRemove
+    // IsEqual
+    public boolean IsEqual(WOrderedSetBase<?, Data, ?> set) {
+        if (set == null)
+            return false;
+        if (set == this)
+            return true;
+        return chn.IsEqual(set.chn);
+    }
+
+    /* ************************************************************************ */
+    /* Override specific member functions from OrderedSet */
+    /* ************************************************************************ */
+
+    // Min
+    @Override
+    public Data Min() {
+        return chn.Min();
+    }
+
+    // RemoveMin
+    @Override
+    public void RemoveMin() {
+        chn.RemoveMin();
+    }
+
+    // MinNRemove
+    @Override
+    public Data MinNRemove() {
+        return chn.MinNRemove();
+    }
+
+    // Max
+    @Override
+    public Data Max() {
+        return chn.Max();
+    }
+
+    // RemoveMax
+    @Override
+    public void RemoveMax() {
+        chn.RemoveMax();
+    }
+
+    // MaxNRemove
+    @Override
+    public Data MaxNRemove() {
+        return chn.MaxNRemove();
+    }
+
+    // Predecessor
+    @Override
+    public Data Predecessor(Data dat) {
+        if (dat != null) {
+            return chn.Predecessor(dat);
+        }
+        return null;
+    }
+
+    // RemovePredecessor
+    @Override
+    public void RemovePredecessor(Data dat) {
+        if (dat != null) {
+            chn.RemovePredecessor(dat);
+        }
+    }
+
+    // PredecessorNRemove
+    @Override
+    public Data PredecessorNRemove(Data dat) {
+        if (dat != null) {
+            return chn.PredecessorNRemove(dat);
+        }
+        return null;
+    }
+
+    // Successor
+    @Override
+    public Data Successor(Data dat) {
+        if (dat != null) {
+            return chn.Successor(dat);
+        }
+        return null;
+    }
+
+    // RemoveSuccessor
+    @Override
+    public void RemoveSuccessor(Data dat) {
+        if (dat != null) {
+            chn.RemoveSuccessor(dat);
+        }
+    }
+
+    // SuccessorNRemove
+    @Override
+    public Data SuccessorNRemove(Data dat) {
+        if (dat != null) {
+            return chn.SuccessorNRemove(dat);
+        }
+        return null;
+    }
 
 }
