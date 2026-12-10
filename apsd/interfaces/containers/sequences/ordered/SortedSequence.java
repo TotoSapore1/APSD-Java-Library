@@ -42,7 +42,7 @@ public interface SortedSequence<T extends SortedSequence<T, Data>, Data extends 
         if (IsEmpty()) {
             return null;
         } else
-            return GetFirst();
+            return GetLast();
     }
 
     // Predecessor
