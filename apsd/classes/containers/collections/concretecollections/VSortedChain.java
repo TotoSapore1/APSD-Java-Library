@@ -50,9 +50,10 @@ public class VSortedChain<Data extends Comparable<? super Data>> extends VChainB
         Natural pred = SearchPredecessor(dat);
         if (pred == null) {
             pred = Natural.ZERO;
-        }
+        } else
+            pred = pred.Increment();
 
-        vec.InsertAt(dat, pred.Increment());
+        vec.InsertAt(dat, pred);
         return true;
     }
 

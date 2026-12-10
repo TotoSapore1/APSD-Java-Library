@@ -24,7 +24,7 @@ public abstract class WSetBase<T extends WSetBase<T, Data, Chn>, Data, Chn exten
     protected Chn chn;
 
     // WSetBase()
-    public WSetBase() {
+    protected WSetBase() {
         ChainAlloc();
     }
 
@@ -120,7 +120,9 @@ public abstract class WSetBase<T extends WSetBase<T, Data, Chn>, Data, Chn exten
     // Intersection
     @Override
     public void Intersection(Collection<?, Data> col) {
-        chn.Intersection(col);
+        if (col != this) {
+            chn.Intersection(col);
+        }
     }
 
 }

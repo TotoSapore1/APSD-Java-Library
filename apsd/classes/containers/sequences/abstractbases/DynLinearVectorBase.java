@@ -29,10 +29,13 @@ abstract public class DynLinearVectorBase<T extends DynLinearVectorBase<T, Data>
     protected DynLinearVectorBase(Natural inicapacity) {
         super(inicapacity);
     }
-
+    
     // DynLinearVectorBase(TraversableContainer<?, Data> con)
     protected DynLinearVectorBase(TraversableContainer<?, Data> con) {
         super(con);
+        if (con != null) {
+            size = con.Size().ToLong();
+        }
     }
 
     /* ************************************************************************ */

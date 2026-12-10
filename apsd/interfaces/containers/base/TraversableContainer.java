@@ -42,12 +42,12 @@ public interface TraversableContainer<T extends TraversableContainer<T, Data>, D
         });
         return acc.Get();
     }
-
+    
     // Multiplicity
     default Natural Multiplicity(Data dat) {
         return FoldForward((curr, cnt) -> {
             if ((curr == null && dat == null) || (curr != null && curr.equals(dat))) {
-                cnt.Increment();
+                return cnt.Increment();
             }
             return cnt;
         }, Natural.ZERO);

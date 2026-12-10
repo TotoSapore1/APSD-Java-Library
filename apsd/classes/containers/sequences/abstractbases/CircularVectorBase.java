@@ -11,29 +11,29 @@ abstract public class CircularVectorBase<T extends CircularVectorBase<T, Data>, 
     // T must have a recursive bound.
 
     /* ************************************************************************ */
-    /* Fields and constructors                                                  */
+    /* Fields and constructors */
     /* ************************************************************************ */
 
     // protected long start = 0L;
     protected long start = 0L;
 
     // CircularVectorBase()
-    public CircularVectorBase() {
+    protected CircularVectorBase() {
         super();
     }
 
     // CircularVectorBase(Natural inisize)
-    public CircularVectorBase(Natural inisize) {
+    protected CircularVectorBase(Natural inisize) {
         super(inisize);
     }
 
     // CircularVectorBase(TraversableContainer<?, Data> con)
-    public CircularVectorBase(TraversableContainer<?, Data> con) {
+    protected CircularVectorBase(TraversableContainer<?, Data> con) {
         super(con);
     }
 
     /* ************************************************************************ */
-    /* Specific member functions of CircularVectorBase                          */
+    /* Specific member functions of CircularVectorBase */
     /* ************************************************************************ */
 
     // ArrayAlloc
@@ -44,7 +44,7 @@ abstract public class CircularVectorBase<T extends CircularVectorBase<T, Data>, 
     }
 
     /* ************************************************************************ */
-    /* Override specific member functions from ReallocableContainer             */
+    /* Override specific member functions from ReallocableContainer */
     /* ************************************************************************ */
 
     // Realloc
@@ -69,7 +69,7 @@ abstract public class CircularVectorBase<T extends CircularVectorBase<T, Data>, 
     }
 
     /* ************************************************************************ */
-    /* Override specific member functions from Sequence                         */
+    /* Override specific member functions from Sequence */
     /* ************************************************************************ */
 
     // GetAt
@@ -81,7 +81,7 @@ abstract public class CircularVectorBase<T extends CircularVectorBase<T, Data>, 
     }
 
     /* ************************************************************************ */
-    /* Override specific member functions from MutableSequence                  */
+    /* Override specific member functions from MutableSequence */
     /* ************************************************************************ */
 
     // SetAt
@@ -93,32 +93,36 @@ abstract public class CircularVectorBase<T extends CircularVectorBase<T, Data>, 
     }
 
     /* ************************************************************************ */
-    /* Specific member functions of Vector                                      */
+    /* Specific member functions of Vector */
     /* ************************************************************************ */
 
     // ShiftLeft
     @Override
     public void ShiftLeft(Natural pos, Natural num) {
-        if (pos == null || num == null) throw new NullPointerException("Numero naturale non può essere null");
+        if (pos == null || num == null) {
+            throw new NullPointerException("Numero naturale non può essere null");
+        }
 
-        if (num.IsZero()) return;
+        if (num.IsZero()) {
+            return;
+        }
 
         long longPos = pos.ToLong();
         long longNum = num.ToLong();
         long longSize = Size().ToLong();
         long longCapacity = Capacity().ToLong();
 
-        if (longPos >= longSize || longNum >= longSize || longPos >= longSize - longPos - longNum) {
+        if (longPos >= longSize || longNum >= longSize || (longPos > longNum && longNum >= longSize - longPos)) {
             super.ShiftLeft(pos, num);
             return;
         }
 
-        long oldStart = start;
+        long count = Math.max(0L, longPos - longNum);
         long newStart = (start + longNum) % longCapacity;
-        long rdr = (oldStart + longPos - 1 + longCapacity) % longCapacity;
-        long wrt = (newStart + longPos - 1 + longCapacity) % longCapacity;
+        long rdr = (start + count - 1 + longCapacity) % longCapacity;
+        long wrt = (newStart + count - 1 + longCapacity) % longCapacity;
 
-        for (long i = 0; i < longPos; i++) {
+        for (long i = 0; i < count; i++) {
             arr[(int) wrt] = arr[(int) rdr];
             rdr = (rdr - 1 + longCapacity) % longCapacity;
             wrt = (wrt - 1 + longCapacity) % longCapacity;
@@ -126,19 +130,22 @@ abstract public class CircularVectorBase<T extends CircularVectorBase<T, Data>, 
 
         start = newStart;
 
-        long nullPos = oldStart;
+        long nullPos = (start + longSize - longNum) % longCapacity;
         for (long i = 0; i < longNum; i++) {
             arr[(int) nullPos] = null;
             nullPos = (nullPos + 1) % longCapacity;
         }
     }
 
-    //ShiftRight
+    // ShiftRight
     @Override
     public void ShiftRight(Natural pos, Natural num) {
-        if (pos == null || num == null) throw new NullPointerException("Numero naturale non può essere null");
+        if (pos == null || num == null)
+            throw new NullPointerException("Il Natural non puo essere null");
 
-        if (num.IsZero()) return;
+        if (num.IsZero()) {
+            return;
+        }
 
         long longPos = pos.ToLong();
         long longNum = num.ToLong();

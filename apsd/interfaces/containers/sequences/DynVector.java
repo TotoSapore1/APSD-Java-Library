@@ -15,7 +15,7 @@ public interface DynVector<T extends DynVector<T, Data>, Data> extends Resizable
     @Override
     default void InsertAt(Data dat, Natural pos) {
         if (pos == null) {
-            throw new NullPointerException("Il naturale non puó essere null");
+            throw new IndexOutOfBoundsException("Il naturale non puó essere null");
         }
         if (pos.compareTo(Size()) > 0) {
             throw new IndexOutOfBoundsException("Indice fuori dai limiti");

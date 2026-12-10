@@ -243,7 +243,7 @@ abstract public class LLChainBase<T extends LLChainBase<T, Data>, Data> implemen
         @Override
         public void SetCurrent(Data dat) {
             if (dat == null) {
-                throw new IllegalArgumentException("Il dato non puo essere null");
+                throw new NullPointerException("Il dato non puo essere null");
             }
 
             itr.GetCurrent().Get().Set(dat);
@@ -291,7 +291,7 @@ abstract public class LLChainBase<T extends LLChainBase<T, Data>, Data> implemen
         @Override
         public void SetCurrent(Data dat) {
             if (dat == null) {
-                throw new IllegalArgumentException("Il dato non puo essere null");
+                throw new NullPointerException("Il dato non puo essere null");
             }
 
             itr.GetCurrent().Get().Set(dat);
