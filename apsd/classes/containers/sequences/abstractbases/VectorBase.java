@@ -87,7 +87,7 @@ abstract public class VectorBase<T extends VectorBase<T, Data>, Data> implements
         @Override
         public Data DataNNext() {
             if (!IsValid()) {
-                throw new IllegalStateException("indice non valido");
+                throw new IndexOutOfBoundsException("Posizione fuori dal limite");
             }
             Data temp = GetCurrent();
             curr++;
@@ -97,7 +97,7 @@ abstract public class VectorBase<T extends VectorBase<T, Data>, Data> implements
         @Override
         public void SetCurrent(Data dat) {
             if (!IsValid()) {
-                throw new IllegalStateException("indice non valido");
+                throw new IndexOutOfBoundsException("Posizione fuori dal limite");
             } else SetAt(dat, Natural.Of(curr));
         }
 
@@ -116,7 +116,7 @@ abstract public class VectorBase<T extends VectorBase<T, Data>, Data> implements
         @Override
         public Data GetCurrent() {
             if (!IsValid()) {
-                throw new IllegalStateException("indice non valido");
+                throw new IndexOutOfBoundsException("Posizione fuori dal limite");
             } else return GetAt(Natural.Of(curr));
         }
     }
@@ -135,7 +135,7 @@ abstract public class VectorBase<T extends VectorBase<T, Data>, Data> implements
         @Override
         public Data DataNPrev() {
             if (!IsValid()) {
-                throw new IllegalStateException("indice non valido");
+                throw new IndexOutOfBoundsException("Posizione fuori dal limite");
             }
             Data temp = GetCurrent();
             curr--;
@@ -145,7 +145,7 @@ abstract public class VectorBase<T extends VectorBase<T, Data>, Data> implements
         @Override
         public void SetCurrent(Data dat) {
             if (!IsValid()) {
-                throw new IllegalStateException("indice non valido");
+                throw new IndexOutOfBoundsException("Posizione fuori dal limite");
             } else SetAt(dat, Natural.Of(curr));
         }
 
@@ -164,7 +164,7 @@ abstract public class VectorBase<T extends VectorBase<T, Data>, Data> implements
         @Override
         public Data GetCurrent() {
             if (!IsValid()) {
-                throw new IllegalStateException("indice non valido");
+                throw new IndexOutOfBoundsException("Posizione fuori dal limite");
             } else return GetAt(Natural.Of(curr));
         }
     }

@@ -25,10 +25,6 @@ public class WOrderedSet<Data extends Comparable<? super Data>>
         super(con);
     }
 
-            public WOrderedSet(SortedChain<?, Data> chn) {
-                super(chn);
-            }
-            
     // WOrderedSet(SortedChain<?, Data> chn, TraversableContainer<?, Data> con)
     public WOrderedSet(SortedChain<?, Data> chn, TraversableContainer<?, Data> con) {
         super(chn, con);

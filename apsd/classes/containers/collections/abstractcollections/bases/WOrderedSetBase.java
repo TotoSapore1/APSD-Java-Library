@@ -31,10 +31,7 @@ abstract public class WOrderedSetBase<T extends WOrderedSetBase<T, Data, Chn>, D
     protected WOrderedSetBase(Chn chn, TraversableContainer<?, Data> con) {
         super(chn, con);
     }
-            protected WOrderedSetBase(Chn chn) {
-                super(chn);
-            }
-
+            
     /* ************************************************************************ */
     /* Specific member functions of WOrderedSetBase */
     /* ************************************************************************ */

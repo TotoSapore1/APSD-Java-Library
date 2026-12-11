@@ -34,13 +34,6 @@ public abstract class WSetBase<T extends WSetBase<T, Data, Chn>, Data, Chn exten
         AllInserted(con);
     }
 
-            protected WSetBase(Chn chn) {
-                if (chn == null) {
-                    ChainAlloc();
-                } else {
-                    this.chn = chn;
-                }
-            }
     // WSetBase(Chn chn, TraversableContainer<?, Data> con)
     protected WSetBase(Chn chn, TraversableContainer<?, Data> con) {
         if (chn == null) {

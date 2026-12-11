@@ -1,6 +1,7 @@
 package apsd.interfaces.containers.collections.ordered;
 
 import apsd.classes.utilities.Natural;
+import apsd.interfaces.containers.iterators.ForwardIterator;
 import apsd.interfaces.containers.sequences.ordered.SortedRemovableAtSequence;
 
 public interface SortedChain<T extends SortedChain<T, Data>, Data extends Comparable<? super Data>>
@@ -14,24 +15,24 @@ public interface SortedChain<T extends SortedChain<T, Data>, Data extends Compar
     /* ************************************************************************ */
 
     // Intersection
-    default void Intersection(SortedChain<?, Data> chn) { // TODO chiedere al prof se si puo implementare con gli
-                                                          // iterator
-        if (chn == null || chn == this) {
+    default void Intersection(SortedChain<?, Data> chn) {
+        if (chn == null || chn == this)
             return;
-        }
         long i = 0L;
-        long j = 0L;
-        while (i < Size().ToLong() && j < chn.Size().ToLong()) {
+        ForwardIterator<Data> itr2 = chn.FIterator();
+
+        while (i < Size().ToLong() && itr2.IsValid()) {
             Data dat1 = GetAt(Natural.Of(i));
-            Data dat2 = chn.GetAt(Natural.Of(j));
+            Data dat2 = itr2.GetCurrent();
             int cmp = dat1.compareTo(dat2);
-            if (cmp < 0) {
+
+            if (cmp < 0)
                 RemoveAt(Natural.Of(i));
-            } else if (cmp > 0) {
-                j++;
-            } else {
+            else if (cmp > 0)
+                itr2.Next();
+            else {
                 i++;
-                j++;
+                itr2.Next();
             }
         }
         while (i < Size().ToLong()) {

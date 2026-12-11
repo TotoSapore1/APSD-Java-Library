@@ -9,12 +9,13 @@ import apsd.interfaces.traits.Predicate;
 /**
  * Interface: MembershipContainer con supporto all'attraversamento.
  */
-public interface TraversableContainer<T extends TraversableContainer<T, Data>, Data> extends MembershipContainer<T, Data> {
+public interface TraversableContainer<T extends TraversableContainer<T, Data>, Data>
+        extends MembershipContainer<T, Data> {
     // Must extend MembershipContainer.
     // T must have a recursive bound.
 
     /* ************************************************************************ */
-    /* Specific member functions of TraversableContainer                        */
+    /* Specific member functions of TraversableContainer */
     /* ************************************************************************ */
 
     // TraverseForward
@@ -26,23 +27,25 @@ public interface TraversableContainer<T extends TraversableContainer<T, Data>, D
     // FoldForward
     default <Acc> Acc FoldForward(Accumulator<Data, Acc> fun, Acc ini) {
         final Box<Acc> acc = new Box<>(ini);
-        if (fun != null) TraverseForward(dat -> {
-            acc.Set(fun.Apply(dat, acc.Get()));
-            return false;
-        });
+        if (fun != null)
+            TraverseForward(dat -> {
+                acc.Set(fun.Apply(dat, acc.Get()));
+                return false;
+            });
         return acc.Get();
     }
 
     // FoldBackward
     default <Acc> Acc FoldBackward(Accumulator<Data, Acc> fun, Acc ini) {
         final Box<Acc> acc = new Box<>(ini);
-        if (fun != null) TraverseBackward(dat -> {
-            acc.Set(fun.Apply(dat, acc.Get()));
-            return false;
-        });
+        if (fun != null)
+            TraverseBackward(dat -> {
+                acc.Set(fun.Apply(dat, acc.Get()));
+                return false;
+            });
         return acc.Get();
     }
-    
+
     // Multiplicity
     default Natural Multiplicity(Data dat) {
         return FoldForward((curr, cnt) -> {
@@ -57,14 +60,17 @@ public interface TraversableContainer<T extends TraversableContainer<T, Data>, D
     default boolean IsEqual(TraversableContainer<?, Data> con) {
         if ((con == null) || (!this.Size().equals(con.Size()))) {
             return false;
-        } else return !TraverseForward(dat -> {
+        }
+        if (this == con) {
+            return true;
+        }
+        return !TraverseForward(dat -> {
             return (Multiplicity(dat).compareTo(con.Multiplicity(dat)) != 0);
         });
     }
 
-
     /* ************************************************************************ */
-    /* Override specific member functions from Container                        */
+    /* Override specific member functions from Container */
     /* ************************************************************************ */
 
     // Size
@@ -79,7 +85,7 @@ public interface TraversableContainer<T extends TraversableContainer<T, Data>, D
     }
 
     /* ************************************************************************ */
-    /* Override specific member functions from MembershipContainer              */
+    /* Override specific member functions from MembershipContainer */
     /* ************************************************************************ */
 
     // Exists
@@ -87,7 +93,8 @@ public interface TraversableContainer<T extends TraversableContainer<T, Data>, D
         return TraverseForward(num -> {
             if ((dat == null && num == null) || (num != null && num.equals(dat))) {
                 return true;
-            } else return false;
+            } else
+                return false;
         });
     }
 

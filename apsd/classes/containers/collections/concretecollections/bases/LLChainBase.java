@@ -327,7 +327,7 @@ abstract public class LLChainBase<T extends LLChainBase<T, Data>, Data> implemen
 
     // SubSequence
     @Override
-    public T SubSequence(Natural from, Natural to) { // TODO
+    public T SubSequence(Natural from, Natural to) {
         long idxFrom = ExcIfOutOfBound(from);
         long idxTo = ExcIfOutOfBound(to);
 

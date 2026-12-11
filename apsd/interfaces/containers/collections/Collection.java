@@ -8,12 +8,14 @@ import apsd.interfaces.containers.base.RemovableContainer;
 import apsd.interfaces.containers.iterators.ForwardIterator;
 import apsd.interfaces.traits.Predicate;
 
-public interface Collection<T extends Collection<T, Data>, Data> extends ClearableContainer<T>, InsertableContainer<T, Data>, RemovableContainer<T, Data>, IterableContainer<T, Data> {
-    // Must extend ClearableContainer, InsertableContainer, RemovableContainer, and IterableContainer.
+public interface Collection<T extends Collection<T, Data>, Data> extends ClearableContainer<T>,
+        InsertableContainer<T, Data>, RemovableContainer<T, Data>, IterableContainer<T, Data> {
+    // Must extend ClearableContainer, InsertableContainer, RemovableContainer, and
+    // IterableContainer.
     // T must have a recursive bound.
 
     /* ************************************************************************ */
-    /* Specific member functions of Collection                                  */
+    /* Specific member functions of Collection */
     /* ************************************************************************ */
 
     // InsertIfAbsent
@@ -24,7 +26,8 @@ public interface Collection<T extends Collection<T, Data>, Data> extends Clearab
 
         if (!Exists(dat)) {
             return Insert(dat);
-        } else return false;
+        } else
+            return false;
     }
 
     // RemoveOccurrences
@@ -47,7 +50,8 @@ public interface Collection<T extends Collection<T, Data>, Data> extends Clearab
         while (TraverseForward(dat -> {
             if (fun.Apply(dat)) {
                 return false;
-            } else return Remove(dat);
+            } else
+                return Remove(dat);
         })) {
             flag = true;
         }
@@ -56,7 +60,7 @@ public interface Collection<T extends Collection<T, Data>, Data> extends Clearab
 
     // Union
     default void Union(Collection<?, Data> col) {
-        if (col != null) {
+        if (col != null && col != this) {
             AllInserted(col);
         }
     }
@@ -70,13 +74,16 @@ public interface Collection<T extends Collection<T, Data>, Data> extends Clearab
 
     // Intersection
     default void Intersection(Collection<?, Data> col) {
+        if (col == null || col == this) {
+            return;
+        }
         Filter(dat -> {
             return Multiplicity(dat).compareTo(col.Multiplicity(dat)) <= 0;
         });
     }
 
     /* ************************************************************************ */
-    /* Override specific member functions from ClearableContainer               */
+    /* Override specific member functions from ClearableContainer */
     /* ************************************************************************ */
 
     // Clear

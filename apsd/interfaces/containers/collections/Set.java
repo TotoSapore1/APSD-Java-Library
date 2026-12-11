@@ -8,7 +8,7 @@ public interface Set<T extends Set<T, Data>, Data> extends Collection<T, Data> {
     // T must have a recursive bound.
 
     /* ************************************************************************ */
-    /* Specific member functions of Set                                         */
+    /* Specific member functions of Set */
     /* ************************************************************************ */
 
     // IsEqual
@@ -23,11 +23,12 @@ public interface Set<T extends Set<T, Data>, Data> extends Collection<T, Data> {
             return !TraverseForward(dat -> {
                 return !set.Exists(dat);
             });
-        } else return false;
+        } else
+            return false;
     }
 
     /* ************************************************************************ */
-    /* Override specific member functions from TraversableContainer             */
+    /* Override specific member functions from TraversableContainer */
     /* ************************************************************************ */
 
     // IsEqual
@@ -40,23 +41,21 @@ public interface Set<T extends Set<T, Data>, Data> extends Collection<T, Data> {
             return !TraverseForward(dat -> {
                 return !con.Multiplicity(dat).equals(Natural.ONE);
             });
-        } else return false;
+        } else
+            return false;
     }
     /* ************************************************************************ */
-    /* Override specific member functions from Collection                       */
+    /* Override specific member functions from Collection */
     /* ************************************************************************ */
 
     // Intersection
     @Override
     default void Intersection(Collection<?, Data> col) {
 
-        if (col != this){
+        if (col != null && col != this) {
             Filter(dat -> {
                 return col.Exists(dat);
             });
         }
-
     }
-
-
 }

@@ -22,10 +22,6 @@ public class WSet<Data> extends WSetBase<WSet<Data>, Data, Chain<?, Data>> {
     public WSet(TraversableContainer<?, Data> con) {
         super(con);
     }
-    
-    public WSet(Chain<?, Data> chn) {
-        super(chn);
-    }
 
     // WSet(Chain<?, Data> chn, TraversableContainer<?, Data> con)
     public WSet(Chain<?, Data> chn, TraversableContainer<?, Data> con) {
